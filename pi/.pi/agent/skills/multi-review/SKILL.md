@@ -76,7 +76,16 @@ When the loop stops, send a desktop notification with the outcome.
 Follow the user's writing rules. Keep it short:
 
 - **Result**: one line. Rounds run, confirmed blockers fixed or open, why it stopped.
+- **Blocking comments**, most severe first. Severity is how badly the finding breaks the intent: wrong results or crashes in shipped code before test-only or build problems. For each confirmed blocker that's still open:
+  - A short title.
+  - **Where**: a GitHub link to the line at the reviewed head SHA, plus `path:line`. Prefer a line inside the diff, since GitHub only takes inline comments there. If the code to change is outside the diff, anchor on the nearest changed line and say where the real fix goes. If a reviewer or bot already raised it, make it a reply on that thread instead.
+  - **Comment**: the draft text to leave, in the user's review-comment style, at most 3 sentences. Add a `suggestion` block when the fix is a few lines in that hunk.
+  - How you verified it: the command you ran or the code path you walked.
+- **Notes**: non-blocking findings in the same order, one line each with `path:line`.
 - **Findings**: a table. Finding, models that found it, verdict, fix commit or "open".
 - **Dropped**: count of not reproduced and unproven findings per model, one line.
 - **Reviewer guide**, at most 5 lines: what the change does, which file to read first, the riskiest part, and which tests prove the behavior.
+- **Assumptions**: the review event you'd use (comment or request changes) and anything you guessed about intent or ownership.
 - **Next**: what needs the user, such as pushing the commits or the open blockers.
+
+Don't post anything to GitHub. Offer to post the comments as one review once the user approves them.
