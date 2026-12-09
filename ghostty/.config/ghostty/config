@@ -1,0 +1,14 @@
+# Ghostty config (also read by cmux). Run `ghostty +show-config --default --docs`
+# for all options.
+
+# Follow the macOS light/dark appearance. solarized-dark is iTerm2 Solarized
+# Dark with color 8 set to base03, which vim-colors-solarized uses as background.
+theme = light:iTerm2 Solarized Light,dark:solarized-dark
+keybind = shift+enter=text:\n
+desktop-notifications = true
+mouse-shift-capture = never
+macos-option-as-alt = true
+shell-integration-features = cursor,sudo,title,ssh-terminfo,ssh-env
+
+# Bell features (note: audio not supported on macOS)
+bell-features = attention,title

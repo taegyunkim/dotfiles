@@ -66,7 +66,7 @@ opt.smartcase = true
 
 -- Solarized: keep cterm-mode 16-color palette set up by the terminal.
 opt.termguicolors = false
-opt.background = "light"
+-- 'background' is left unset so Nvim detects light/dark from the terminal.
 
 -- Disable old C/Bash plugin <C-j> override
 vim.g.C_Ctrl_j = "off"

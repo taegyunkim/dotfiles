@@ -98,9 +98,16 @@ if [ -f ~/.tmux.conf ] && [ ! -L ~/.tmux.conf ]; then
   mv -f ~/.tmux.conf ~/.tmux.conf.workspace
 fi
 
+# Ghostty on macOS reads its App Support config after ~/.config/ghostty and
+# lets it win, so move a hand-edited one aside in favor of the stowed config.
+GHOSTTY_APP_CONFIG="$HOME/Library/Application Support/com.mitchellh.ghostty/config"
+if [ -f "$GHOSTTY_APP_CONFIG" ] && [ ! -L "$GHOSTTY_APP_CONFIG" ]; then
+  mv -f "$GHOSTTY_APP_CONFIG" "$GHOSTTY_APP_CONFIG.bak"
+fi
+
 # Stow everything except zsh. On workspaces, skip the git package because the
 # workspace platform provisions ~/.gitconfig from workspaces-dotfiles.
-packages=(dircolors vim tmux nvim)
+packages=(dircolors vim tmux nvim ghostty)
 if [ "$WORKSPACE_OWNS_GITCONFIG" -eq 0 ]; then
   packages+=(git)
 fi

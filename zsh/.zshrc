@@ -167,6 +167,10 @@ fi
 
 # colorful ls command
 if [[ -s "$HOME/.dir_colors" ]]; then
+  # _evalcache keys on the command line, so drop the cache when the file changes.
+  for f in ${ZSH_EVALCACHE_DIR:-$HOME/.zsh-evalcache}/init-*dircolors-*.sh(N); do
+    [[ "$HOME/.dir_colors" -nt "$f" ]] && rm -f "$f"
+  done
   if [[ $OSTYPE == 'darwin'* ]]; then
     _evalcache gdircolors "$HOME/.dir_colors"
   else
