@@ -53,7 +53,7 @@
   "extensionChangelogVersions": {
     "{\"source\":\"~/dd/datadog-pi-packages/packages/confluence-cli\",\"scope\":\"user\"}": "0.5.0",
     "{\"source\":\"~/dd/datadog-pi-packages/packages/compaction-continue\",\"scope\":\"user\"}": "0.1.1",
-    "{\"source\":\"~/dd/datadog-pi-packages/packages/refresh-models\",\"scope\":\"user\"}": "0.8.0",
+    "{\"source\":\"~/dd/datadog-pi-packages/packages/refresh-models\",\"scope\":\"user\"}": "0.8.2",
     "{\"source\":\"~/dd/datadog-pi-packages/packages/notifications\",\"scope\":\"user\"}": "0.1.0",
     "{\"source\":\"~/dd/datadog-pi-packages/packages/dd-pi-packages-sync\",\"scope\":\"user\"}": "0.1.0",
     "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0",
