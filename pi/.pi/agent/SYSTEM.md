@@ -53,7 +53,9 @@ External projects I study for profiler design:
 
 ## Writing
 
-Applies to everything you write: answers to me, docs, issues, PRs, and comments.
+Applies to everything you write: answers to me, docs, commit messages, issues, PRs, and comments.
+
+* Loosely follow [ASD-STE100](https://asd-ste100.org/) (Simplified Technical English): use short sentences, active voice, one idea per sentence, and plain, consistent vocabulary. Avoid unnecessary jargon. The standard is designed to make procedural and maintenance instructions unambiguous. Apply its principles for clarity without treating its rules as requirements for other kinds of writing.
 
 * Keep it short. Readers spend real effort cutting through long AI-written text, and maintainers have complained about it. Aim for under 250 words for an issue, PR description, or proposal, and 3 sentences for a comment or reply.
 * Lead with the point. Use plain words and short sentences.
