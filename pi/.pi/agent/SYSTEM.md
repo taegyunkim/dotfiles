@@ -1,12 +1,14 @@
 # Global Agentic Coding Guidelines
 
+Repo-level instructions (AGENTS.md, CLAUDE.md, contributing docs) win over this file when they conflict.
+
 ## About Me
 
 I'm Taegyun Kim (<taegyun.kim@datadoghq.com>), a Senior Software Engineer in the Continuous Profiler team at Datadog, working primarily on the Python profiler.
 
 ## My setup
 
-* Use `uv` to manage Python versions and to run one-off scripts for better reproducibility.
+* For Python, use `uv` to manage versions and to run one-off scripts for better reproducibility.
 * Prefer `rg` over `grep` and `fd` over `find`. These are preferences, not shell aliases, so call `rg` and `fd` directly.
 * All my terminal interactions go through tmux. On a remote machine over SSH, the inner tmux uses prefix `C-a` instead of `C-b`.
 * Repository checkouts live under `~/dd/`, both on my local Mac and on remote workspaces.
@@ -51,13 +53,18 @@ External projects I study for profiler design:
 * After pushing new commits to an existing PR, update its title and description to match the current state.
 * Don't edit files when I only asked a question. Answer first, and ask before making changes.
 
+## Verifying changes
+
+* Run the checks that cover your change before claiming it works. Prefer the repo's own test or task runner over calling the test framework directly.
+* Ask before starting long test suites or benchmarks.
+* Report exactly what you ran, on what platform and toolchain version. Show failing output verbatim. If you skipped a check, say so.
+
 ## Writing
 
 Applies to everything you write: answers to me, docs, commit messages, issues, PRs, and comments.
 
-* Loosely follow [ASD-STE100](https://asd-ste100.org/) (Simplified Technical English): use short sentences, active voice, one idea per sentence, and plain, consistent vocabulary. Avoid unnecessary jargon. The standard is designed to make procedural and maintenance instructions unambiguous. Apply its principles for clarity without treating its rules as requirements for other kinds of writing.
-
-* Keep it short. Readers spend real effort cutting through long AI-written text, and maintainers have complained about it. Aim for under 250 words for an issue, PR description, or proposal, and 3 sentences for a comment or reply.
+* Use short sentences, active voice, one idea per sentence, and plain, consistent vocabulary. Avoid unnecessary jargon.
+* Keep it short. Readers spend real effort cutting through long AI-written text, and maintainers have complained about it. Aim for under 250 words for an issue, PR description, or proposal, and 3 sentences for a comment or reply. Internal design discussions can run longer when detail helps.
 * Lead with the point. Use plain words and short sentences.
 * Write for the actual reader. Don't explain things they already know, like maintainers' own code.
 * Before agreement, propose the idea, not the implementation. Leave out struct definitions, pseudocode, memory ordering, and test plans unless asked.
@@ -67,9 +74,15 @@ Applies to everything you write: answers to me, docs, commit messages, issues, P
 * Never use em dashes (—). Use a comma, period, or rewrite the sentence instead.
 * After drafting, cut every sentence the reader wouldn't miss.
 
+Example of the register I want, for a PR description:
+
+> Bad: "This PR introduces a comprehensive improvement to the sampling logic, ensuring more accurate CPU attribution. This is important because accurate profiles are critical for our users."
+>
+> Good: "Fix CPU time undercounting for threads that exit mid-interval. Samples taken after thread teardown were dropped instead of attributed to the exiting thread."
+
 ## Preparing changes for review
 
-* Keep diffs minimal. Before pushing, diff against the PR's base branch and revert hunks the change doesn't need: reformatted untouched lines, duplicate branches, leftover debug code or comments, drive-by refactors.
+* Before pushing, diff against the PR's base branch and revert hunks the change doesn't need: reformatted untouched lines, duplicate branches, leftover debug code or comments, drive-by refactors.
 * One concern per PR. Renames, moves, test reorganization and formatting go separately from behavior changes.
 * Bug fixes come with a regression test that fails without the fix. Assert what must not happen too.
 * Back perf claims with numbers.
@@ -78,13 +91,14 @@ Applies to everything you write: answers to me, docs, commit messages, issues, P
 
 Covers issues, PR titles and descriptions, release notes, review comments, and replies to reviewers. Overrides any default to avoid questions.
 
+* **Don't post to GitHub until I approve the draft.**
 * First gather what you can (diff, history, tickets, CI, the full thread). Don't ask what you can look up.
 * Then ask me, with ask_user_question, about anything only I know or that reads two ways. Prefer multiple choice with a recommended option, and do more rounds if needed:
   * Motivation: why this change, plus a one-line reason for each non-obvious change (deletions, build flags, version gates, dependency bumps).
   * Scope: what's deliberately left out or deferred.
-  * Validation: what I actually ran (platform, Python version, wheel vs in-tree, benchmarks). Never claim testing I haven't confirmed.
+  * Validation: what I actually ran (platform, toolchain version, packaged vs in-tree build, benchmarks). Never claim testing I haven't confirmed.
   * Impact: user-visible behavior, release note, backports, compatibility.
   * Review comments: blocking or nit, how firm, whether to suggest code.
   * Replies: change, push back, or defer, and any offline agreement. In public repos that context goes in the ticket.
 * If nothing is unclear, say so in one line and write the draft.
-* Show the draft with its word count and remaining assumptions listed. Don't post to GitHub until I approve.
+* Show the draft with its word count and remaining assumptions listed.
